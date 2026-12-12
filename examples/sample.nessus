@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<NessusClientData_v2>
+  <Report name="Synthetic example">
+    <ReportHost name="192.0.2.24">
+      <HostProperties><tag name="host-ip">192.0.2.24</tag></HostProperties>
+      <ReportItem pluginID="900004" pluginName="Unsupported operating system" severity="4" port="0" protocol="tcp">
+        <cvss3_base_score>9.8</cvss3_base_score>
+        <description>The sample asset is running a release that no longer receives security updates.</description>
+        <solution>Migrate the asset to a supported release and verify its update policy after migration.</solution>
+      </ReportItem>
+      <ReportItem pluginID="900003" pluginName="Weak TLS configuration" severity="3" port="443" protocol="tcp">
+        <cvss3_base_score>7.5</cvss3_base_score>
+        <description>The sample HTTPS service accepts deprecated TLS settings.</description>
+        <solution>Apply the current TLS baseline for this service and validate compatibility with supported clients.</solution>
+      </ReportItem>
+    </ReportHost>
+    <ReportHost name="198.51.100.18">
+      <HostProperties><tag name="host-ip">198.51.100.18</tag></HostProperties>
+      <ReportItem pluginID="900002" pluginName="Certificate nearing expiration" severity="2" port="443" protocol="tcp">
+        <cvss3_base_score>5.3</cvss3_base_score>
+        <description>The sample service certificate is approaching its expiration date.</description>
+        <solution>Renew the certificate and configure expiration monitoring.</solution>
+      </ReportItem>
+      <ReportItem pluginID="900001" pluginName="Service inventory observation" severity="0" port="22" protocol="tcp">
+        <description>The imported report includes an SSH service inventory entry.</description>
+        <solution>Confirm this service is listed in the asset inventory.</solution>
+      </ReportItem>
+    </ReportHost>
+  </Report>
+</NessusClientData_v2>
