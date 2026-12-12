@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="color-scheme" content="dark light">
+  <title>ExposureDesk Report Review</title>
+  <link rel="stylesheet" href="assets/review.css">
+  <script defer src="assets/nessus-import.js"></script>
+  <script defer src="assets/review.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <div class="wrap topbar-inner">
+      <a href="./" class="wordmark"><span aria-hidden="true"></span>ExposureDesk</a>
+      <button type="button" id="theme">Light theme</button>
+    </div>
+  </header>
+  <main class="wrap">
+    <section class="hero" aria-labelledby="title">
+      <h1 id="title">Report review</h1>
+      <p>Inspect saved Nessus findings and remediation. Reports stay in this browser tab.</p>
+      <div class="actions">
+        <label class="button primary" for="report-file">Import Nessus report</label>
+        <input type="file" id="report-file" class="file-input" accept=".nessus,.xml,application/xml,text/xml">
+        <button type="button" id="demo">Load sample report</button>
+        <button type="button" id="clear" hidden>Clear report</button>
+      </div>
+      <p id="status" class="status" role="status" aria-live="polite"></p>
+    </section>
+    <section id="results" aria-labelledby="findings-title" hidden>
+      <dl class="metrics">
+        <div><dt>Findings</dt><dd id="finding-count">0</dd></div>
+        <div><dt>Scanned assets</dt><dd id="asset-count">0</dd></div>
+        <div><dt>Critical</dt><dd id="critical-count">0</dd></div>
+        <div><dt>High</dt><dd id="high-count">0</dd></div>
+      </dl>
+      <div class="findings">
+        <div class="filters">
+          <h2 id="findings-title">Findings</h2>
+          <label>Severity<select id="severity">
+            <option value="">All severities</option>
+            <option value="critical">Critical</option><option value="high">High</option>
+            <option value="medium">Medium</option><option value="low">Low</option>
+            <option value="info">Informational</option><option value="unknown">Unknown</option>
+          </select></label>
+          <label>Search<input id="query" type="search" placeholder="Finding, asset, CVE or plugin ID"></label>
+        </div>
+        <div class="table-scroll" tabindex="0" role="region" aria-label="Findings table">
+          <table>
+            <thead><tr><th scope="col">Finding</th><th scope="col">Severity</th><th scope="col">Asset</th><th scope="col">Port</th><th scope="col">CVSS</th></tr></thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+        <div class="pagination">
+          <button type="button" id="previous">Previous</button>
+          <span id="page-status" role="status"></span>
+          <button type="button" id="next">Next</button>
+        </div>
+      </div>
+      <section id="details" class="details" aria-labelledby="detail-title" hidden>
+        <h2 id="detail-title" tabindex="-1"></h2>
+        <p id="detail-meta"></p>
+        <h3>Description</h3><p id="detail-description"></p>
+        <h3>Remediation</h3><p id="detail-solution"></p>
+      </section>
+    </section>
+  </main>
+</body>
+</html>

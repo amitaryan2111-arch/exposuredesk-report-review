@@ -1,0 +1,8 @@
+.DS_Store
+*.nessus
+!examples/sample.nessus
+*.xml
+.env
+.env.*
+__pycache__/
+node_modules/
